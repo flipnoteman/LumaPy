@@ -453,6 +453,7 @@ version = "2.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6ea2d84b969582b4b1864a92dc5d27cd2b77b622a8d79306834f1be5ba20d84b"
 dependencies = [
+ "bytemuck",
  "cfg-if",
  "crunchy",
  "num-traits",
@@ -615,25 +616,28 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "luma"
-version = "0.5.1"
+version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6881357b41c9965d9f4fbeb0e5e1afbb2d25c564051040286570335ea3e0c96"
+checksum = "918f932677faf2b4d6f32007a5570e7a55115ee2c5653394cbb841976548247b"
 dependencies = [
  "bytemuck",
  "encase",
+ "half",
  "log",
  "luma-hal-core",
  "luma-hal-cpu",
  "luma-hal-cuda",
+ "luma-hal-io",
  "luma-hal-metal",
  "luma-hal-wgpu",
+ "smallvec",
 ]
 
 [[package]]
 name = "luma-hal-core"
-version = "0.5.1"
+version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a2d9d247bce549bf634e566acd47a42ef49e6d14de2b6cca35158624d00f8f0c"
+checksum = "82ca71d93546d4577910f0d7283116b8781b3d1fe6d40d7744731bc253ebe3ab"
 dependencies = [
  "libc",
  "log",
@@ -642,24 +646,26 @@ dependencies = [
 
 [[package]]
 name = "luma-hal-cpu"
-version = "0.5.1"
+version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25620bf1bcfacfc84b2f0e2d22ab6cf800bd17f735b321fa24a1b60b61e73a94"
+checksum = "bd81b6ac134d9720eddd0bb27caa4d4c3a991400cbdc29953575d759425f252a"
 dependencies = [
  "cranelift-codegen",
  "cranelift-frontend",
  "cranelift-native",
  "libc",
+ "libm",
  "log",
  "luma-hal-core",
+ "matrixmultiply",
  "target-lexicon",
 ]
 
 [[package]]
 name = "luma-hal-cuda"
-version = "0.5.1"
+version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9e10a6be71b78c19d2bae274de1dda9367846590bacf67c4eff6820e173978d9"
+checksum = "01c903b661abc9a838cf537e56c3b7669e085ada5948de1322299064b188b178"
 dependencies = [
  "cudarc",
  "libloading 0.8.9",
@@ -668,10 +674,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "luma-hal-metal"
-version = "0.5.1"
+name = "luma-hal-io"
+version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b3f6f3ecbb8bdab3f1cb8e3d73eaefcd746962f5c7fbc66d9bf4636f63263f88"
+checksum = "b5765a389e28e00ff2dfac1ad775d2ac673064a2fb34c9f61cb06121e3e58242"
+dependencies = [
+ "libc",
+ "log",
+]
+
+[[package]]
+name = "luma-hal-metal"
+version = "0.6.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ce259ac141132b8644f920ee489fe2f648598ba168b81a597b1760b8340577b0"
 dependencies = [
  "block2",
  "bytemuck",
@@ -684,10 +700,11 @@ dependencies = [
 
 [[package]]
 name = "luma-hal-wgpu"
-version = "0.5.1"
+version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "61170ca476f787156f97d280e76278be909bc4cf964f4e9cb1c6c90ddc1c22ac"
+checksum = "0471764276771ab4bd6c31875dba1ec2b9dd3ee7c4bc8e6c4f89287bb93cbf54"
 dependencies = [
+ "ash",
  "bytemuck",
  "libc",
  "log",
